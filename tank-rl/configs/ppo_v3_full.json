@@ -1,0 +1,41 @@
+{
+  "note": "方案 6.2 的原始预算：rollout 1024/环境、10 epochs、batch 256、8 环境。需要 GPU，且每轮更新约 8192 个样本，占内存约 0.7GB。",
+  "env": {
+    "frame_skip": 3,
+    "dt": 0.016666666666666666,
+    "target": 1,
+    "skip_countdown": true
+  },
+  "ppo": {
+    "lr": 0.0003,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip": 0.2,
+    "entropy": 0.01,
+    "value_coef": 0.5,
+    "epochs": 10,
+    "batch_size": 256,
+    "rollout": 1024,
+    "max_grad": 0.5,
+    "envs": 8,
+    "total_steps": 1000000,
+    "device": "auto",
+    "seed": 7
+  },
+  "net": {
+    "cnn_out": 128,
+    "mlp_out": 128,
+    "hidden": 64,
+    "n_actions": 18
+  },
+  "curriculum": {
+    "enabled": true,
+    "stage_steps": [0, 150000, 450000, 1000000, 2500000]
+  },
+  "selfplay": {
+    "enabled": true,
+    "snapshot_every": 25,
+    "pool_size": 8,
+    "weights": [0.4, 0.25, 0.2, 0.15]
+  }
+}

@@ -1,0 +1,4 @@
+# 训练侧依赖（游戏本体只用到 pygame-ce / numpy）
+torch>=2.0
+numpy>=1.24
+pygame-ce>=2.5
